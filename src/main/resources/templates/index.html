@@ -1,0 +1,43 @@
+<!DOCTYPE html>
+<html lang="pt-BR" xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <title>CP</title>
+</head>
+<body>
+    <form th:action="@{/calcular}" method="post">
+        <h1></h1>
+        <label>Passageiro:</label>
+        <input type="text" name="passageiro"  th:value="${passageiro}">
+        <br><br>
+        <label>Região de destino:</label>
+        <label><input type="radio" name="regiao" value="norte" checked>Norte</label>
+        <label><input type="radio" name="regiao" value="nordeste" th:checked="${regiao} == 'nordeste'">Nordeste</label>
+        <label><input type="radio" name="regiao" value="centro-oeste" th:checked="${regiao} == 'centro-oeste'">Centro-oeste</label>
+        <label><input type="radio" name="regiao" value="sul" th:checked="${regiao} == 'sul'">Sul</label>
+        <br><br>
+        <label>Tipo:</label>
+        <label><input type="radio" name="tipo" value="ida" checked>Ida</label>
+        <label><input type="radio" name="tipo" value="idaVolta" th:checked="${tipo} == 'idaVolta'">Ida e volta</label>
+        <br><br>
+        <label>Incluir seguro viagem?</label>
+        <label><input type="radio" name="seguro" value="sim" checked>Sim</label>
+        <label><input type="radio" name="seguro" value="nao" th:checked="${seguro} == 'nao'">Não</label>
+        <br><br>
+        <button type="submit">Calcular valor da passagem</button>
+    </form>
+    <section>
+        <h2>Nome passageiro</h2>
+        <p th:text="${passageiro}"></p>
+        <h2>Região de destino</h2>
+        <p th:text="${regiao}"></p>
+        <h2>Valor da passagem</h2>
+        <p th:text="${resultado}"></p>
+        <h2>Valor do seguro</h2>
+        <p th:text="${resultadoSeguro}"></p>
+        <h2>Valor total da passagem</h2>
+        <p th:text="${resultadoTotal}"></p>
+    </section>
+    <p th:text="${erro}"></p>
+</body>
+</html>
